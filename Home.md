@@ -149,31 +149,33 @@ The sample code below demonstrates this solution. When the 'Convert This Page to
 
 ## Free HTML to PDF Converter for .NET Features
 
-Convert HTML and HTML5 Documents and Web Pages to PDF
-Convert URLs and HTML Strings to PDF Files or Memory Buffers
-Set the PDF Page Size and Orientation
-Fit HTML Content in PDF Page Size
-Advanced Support for Web Fonts in .WOFF and .TTF Formats
-Advanced Support for Scalar Vector Graphics (SVG)
-Advanced Support for HTML5 and CSS3
-Delayed Conversion Triggering Mode
-Control PDF page breaks with page-break CSS attributes in HTML
-Repeat HTML Table Header and Footer on Each PDF Page
-Create up to three PDF pages of high quality content for free
-Packaged and Delivered as a Zip Archive
-No External Dependencies
-Direct Copy Deployment Supported
-ASP.NET, MVC and Windows Forms Samples in C# and VB.NET
-Fully documented .NET API with examples
-Supported on All Windows Versions and in Azure cloud services
-Using the HTML to PDF Library in your .NET Applications
+* Convert HTML and HTML5 Documents and Web Pages to PDF
+* Convert URLs and HTML Strings to PDF Files or Memory Buffers
+* Set the PDF Page Size and Orientation
+* Fit HTML Content in PDF Page Size
+* Advanced Support for Web Fonts in .WOFF and .TTF Formats
+* Advanced Support for Scalar Vector Graphics (SVG)
+* Advanced Support for HTML5 and CSS3
+* Delayed Conversion Triggering Mode
+* Control PDF page breaks with page-break CSS attributes in HTML
+* Repeat HTML Table Header and Footer on Each PDF Page
+* Create up to three PDF pages of high quality content for free
+* Packaged and Delivered as a Zip Archive
+* No External Dependencies
+* Direct Copy Deployment Supported
+* ASP.NET, MVC and Windows Forms Samples in C# and VB.NET
+* Fully documented .NET API with examples
+* Supported on All Windows Versions and in Azure cloud services
+* Using the HTML to PDF Library in your .NET Applications
 
 The integration of the Free HTML to PDF Converter for .NET Library in your own ASP.NET and MVC application is very simple. You just have to add a reference to the NuGet package in your Visual Studio project. For this you can right click on References in project and select Manage NuGet Packages then search the nuget.org for HiQPdf packages and select the free version of the package. Now you are ready to use the converter in your code. Copy the sample C# code above in your application and rebuild you project.
 
-More Information
+## More Information
 
-The  Free HTML to PDF Converter Library for .NET which is the limited free version of the full HiQPdf HTML to PDF Library for .NET. With this free version you can create maximum 3 PDF pages of high quality content. There are also some advanced features like live URLs, internal links, outlines, PDF forms, table of contents, edit, merge and split PDF documents, extract text and images from PDF or PDF pages rasterization which are available only in the full version of the software. You can read more about the software on HiQPdf HTML to PDF for .NET Blog page.
+The  Free HTML to PDF Converter Library for .NET which is the limited free version of the full [HiQPdf HTML to PDF Library for .NET](http://www.hiqpdf.com/). With this free version you can create maximum 3 PDF pages of high quality content. There are also some advanced features like live URLs, internal links, outlines, PDF forms, table of contents, edit, merge and split PDF documents, extract text and images from PDF or PDF pages rasterization which are available only in the full version of the software.
+ 
+You can read more about the software on [ HiQPdf HTML to PDF for .NET Blog](https://hiqpdf-html-to-pdf.com/) page.
 
- or PDF pages rasterization which are available only in the full version of the software. You can read more about the software on HiQPdf HTML to PDF for .NET Blog page.
+ 
 
  
