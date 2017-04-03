@@ -1,12 +1,12 @@
-# Convert HTML to PDF in ASP.NET and MVC with C# using a Free HTML to PDF Converter for .NET
+# Free HTML to PDF in C#, ASP.NET and MVC with HiQPdf HTML to PDF Converter for .NET
 
-This ASP.NET C# example project uses Free HiQPdf HTML to PDF Converter Library for .NET to show you how to convert HTML pages and HTML code to PDF in your .NET applications. The HiQPdf HTML to PDF Converter for .NET is a fast method to easily create richly-formatted PDF documents in your .NET applications from HTML documents and web pages.
+These ASP.NET and MVC C# sample projects uses Free HiQPdf HTML to PDF Converter Library for .NET to convert HTML pages and HTML code to PDF in your .NET applications. The HiQPdf HTML to PDF Converter for .NET is a fast method to easily create richly-formatted PDF documents in your .NET applications from HTML documents and web pages.
 
-[Download Free HTML to PDF Converter for .NET Zip Package](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?cpdownload=true) 
+[Download Free HTML to PDF Converter for .NET Zip](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?cpdownload=true) 
 
-The majority of the websites are already able to produce reports or to present various results in HTML pages but while the HTML content is simple to generate, edit and display it is not suitable for printing or for transmission by email. The HTML to PDF Converter for .NET can accurately convert HTML pages to PDF documents in your ASP.NET websites and .NET desktop applications in just a few lines of C# or VB.NET code.
+Most of the web applications are already able to produce HTML reports or to display the results in HTML pages. The HTML content is simple to generate, edit and display but it is not suitable for printing or for transmission by email. The HTML to PDF Converter for .NET can accurately convert HTML pages to PDF documents in your ASP.NET websites and .NET desktop applications in just a few lines of C# or VB.NET code.
 
-## C# Sample Code for ASP.NET
+## C# Code Sample for HTML to PDF in ASP.NET
 
 The sample is an ASP.NET website in C# offering sample code for the most important features of the software. To build the sample you have to open the Visual Studio solution and build the project. The Visual Studio project references the Free HTML to PDF for .NET Package from NuGet and will be automatically copied from there to your local folder when the project is built. After build you can run the demo application in a browser. The sample for the fully featured version of the software is available online at HiQPdf HTML to PDF Demo where you can find more examples.
 
@@ -76,7 +76,7 @@ In the code sample below you can learn how to set the internal browser width and
 	}
 
 
-## C# Sample Code for MVC
+## C# Code Sample for HTML to PDF in MVC
 
 When you convert an ASP.NET MVC URL, the converter will make a GET request to the URL in a new session and the values stored in the current ASP.NET Session are not available. The solution is to get the HTML code rendered by the MVC view in the current context of the MVC controller and to convert that HTML code to PDF giving the appropriate base URL. 
 
