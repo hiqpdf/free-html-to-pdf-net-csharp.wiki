@@ -14,137 +14,140 @@ This example shows how easy you can create the PDF documents from existing HTML 
 
 In the code sample below you can learn how to set the internal browser width and height, similar to the window width of a browser, set the generated PDF page size, orientation and margins. When you convert a HTML string containing relative URLs to images, CSS and JavaScript files you also have to specify a base URL to resolve these resources.
 
-protected void buttonConvertToPdf_Click(object sender, EventArgs e) 
-{ 
-    // create the HTML to PDF converter 
-    HtmlToPdf htmlToPdfConverter = new HtmlToPdf(); 
+	protected void buttonConvertToPdf_Click(object sender, EventArgs e) 
+	{ 
+		// create the HTML to PDF converter 
+		HtmlToPdf htmlToPdfConverter = new HtmlToPdf(); 
  
-    // set browser width 
-    htmlToPdfConverter.BrowserWidth = int.Parse(textBoxBrowserWidth.Text); 
+		// set browser width 
+		htmlToPdfConverter.BrowserWidth = int.Parse(textBoxBrowserWidth.Text); 
  
-    // set browser height if specified, otherwise use the default 
-    if (textBoxBrowserHeight.Text.Length > 0) 
-        htmlToPdfConverter.BrowserHeight = int.Parse(textBoxBrowserHeight.Text); 
+		// set browser height if specified, otherwise use the default 
+		if (textBoxBrowserHeight.Text.Length > 0) 
+			htmlToPdfConverter.BrowserHeight = int.Parse(textBoxBrowserHeight.Text); 
  
-    // set HTML Load timeout 
-    htmlToPdfConverter.HtmlLoadedTimeout = int.Parse(textBoxLoadHtmlTimeout.Text); 
+		// set HTML Load timeout 
+		htmlToPdfConverter.HtmlLoadedTimeout = int.Parse(textBoxLoadHtmlTimeout.Text); 
  
-    // set PDF page size and orientation 
-    htmlToPdfConverter.Document.PageSize = GetSelectedPageSize(); 
-    htmlToPdfConverter.Document.PageOrientation = GetSelectedPageOrientation(); 
+		// set PDF page size and orientation 
+		htmlToPdfConverter.Document.PageSize = GetSelectedPageSize(); 
+		htmlToPdfConverter.Document.PageOrientation = GetSelectedPageOrientation(); 
  
-    // set PDF page margins 
-    htmlToPdfConverter.Document.Margins = new PdfMargins(0); 
+		// set PDF page margins 
+		htmlToPdfConverter.Document.Margins = new PdfMargins(0); 
  
-    // set a wait time before starting the conversion 
-    htmlToPdfConverter.WaitBeforeConvert = int.Parse(textBoxWaitTime.Text); 
+		// set a wait time before starting the conversion 
+		htmlToPdfConverter.WaitBeforeConvert = int.Parse(textBoxWaitTime.Text); 
  
-    // convert HTML to PDF 
-    byte[] pdfBuffer = null; 
+		// convert HTML to PDF 
+		byte[] pdfBuffer = null; 
  
-    if (radioButtonConvertUrl.Checked) 
-    { 
-        // convert URL to a PDF memory buffer 
-        string url = textBoxUrl.Text; 
+		if (radioButtonConvertUrl.Checked) 
+		{ 
+			// convert URL to a PDF memory buffer 
+			string url = textBoxUrl.Text; 
  
-        pdfBuffer = htmlToPdfConverter.ConvertUrlToMemory(url); 
-    } 
-    else 
-    { 
-        // convert HTML code 
-        string htmlCode = textBoxHtmlCode.Text; 
-        string baseUrl = textBoxBaseUrl.Text; 
+			pdfBuffer = htmlToPdfConverter.ConvertUrlToMemory(url); 
+		} 
+		else 
+		{ 
+			// convert HTML code 
+			string htmlCode = textBoxHtmlCode.Text; 
+			string baseUrl = textBoxBaseUrl.Text; 
  
-        // convert HTML code to a PDF memory buffer 
-        pdfBuffer = htmlToPdfConverter.ConvertHtmlToMemory(htmlCode, baseUrl); 
-    } 
+			// convert HTML code to a PDF memory buffer 
+			pdfBuffer = htmlToPdfConverter.ConvertHtmlToMemory(htmlCode, baseUrl); 
+		} 
  
-    // inform the browser about the binary data format 
-    HttpContext.Current.Response.AddHeader("Content-Type", "application/pdf"); 
+		// inform the browser about the binary data format 
+		HttpContext.Current.Response.AddHeader("Content-Type", "application/pdf"); 
  
-    // instruct browser how to open PDF as attachment or inline and file name 
-    HttpContext.Current.Response.AddHeader("Content-Disposition", 
-        String.Format("{0}; filename=HtmlToPdf.pdf; size={1}", 
-        checkBoxOpenInline.Checked ? "inline" : "attachment", 
-        pdfBuffer.Length.ToString())); 
+		// instruct browser how to open PDF as attachment or inline and file name 
+		HttpContext.Current.Response.AddHeader("Content-Disposition", 
+			String.Format("{0}; filename=HtmlToPdf.pdf; size={1}", 
+			checkBoxOpenInline.Checked ? "inline" : "attachment", 
+			pdfBuffer.Length.ToString())); 
  
-    // write the PDF buffer to HTTP response 
-    HttpContext.Current.Response.BinaryWrite(pdfBuffer); 
+		// write the PDF buffer to HTTP response 
+		HttpContext.Current.Response.BinaryWrite(pdfBuffer); 
  
-    // call End() method of HTTP response to stop ASP.NET page processing 
-    HttpContext.Current.Response.End(); 
-}
+		// call End() method of HTTP response to stop ASP.NET page processing 
+		HttpContext.Current.Response.End(); 
+	}
 
-C# Sample Code for MVC
+
+## C# Sample Code for MVC
 
 When you convert an ASP.NET MVC URL, the converter will make a GET request to the URL in a new session and the values stored in the current ASP.NET Session are not available. The solution is to get the HTML code rendered by the MVC view in the current context of the MVC controller and to convert that HTML code to PDF giving the appropriate base URL. 
 
 
 The sample code below demonstrates this solution. When the 'Convert This Page to PDF' button in the Index view is pressed the Index view itself is converted. When the 'Convert About Page to PDF' button in the Index view is pressed the About view in the same application is converted to PDF.
 
-public class HomeController : Controller
-{
- public ActionResult Index()
- {
-     ViewBag.Message = "Welcome to ASP.NET MVC!";
-     Session["MySessionVariable"] = "My Session Variable Value assigned in Index"; 
+	public class HomeController : Controller
+	{
+	 public ActionResult Index()
+	 {
+		 ViewBag.Message = "Welcome to ASP.NET MVC!";
+		 Session["MySessionVariable"] = "My Session Variable Value assigned in Index"; 
 
-     return View();
- }
+		 return View();
+	 }
 
- public string RenderViewAsString(string viewName, object model)
- {
-     // create a string writer to receive the HTML code
-     StringWriter stringWriter = new StringWriter();
+	 public string RenderViewAsString(string viewName, object model)
+	 {
+		 // create a string writer to receive the HTML code
+		 StringWriter stringWriter = new StringWriter();
 
-     // get the view to render
-     ViewEngineResult viewResult = ViewEngines.Engines.FindView(ControllerContext, 
-               viewName, null);
-     // create a context to render a view based on a model
-     ViewContext viewContext = new ViewContext(
-         ControllerContext,
-         viewResult.View,
-         new ViewDataDictionary(model),
-         new TempDataDictionary(),
-         stringWriter
-     );
+		 // get the view to render
+		 ViewEngineResult viewResult = ViewEngines.Engines.FindView(ControllerContext, 
+				   viewName, null);
+		 // create a context to render a view based on a model
+		 ViewContext viewContext = new ViewContext(
+			 ControllerContext,
+			 viewResult.View,
+			 new ViewDataDictionary(model),
+			 new TempDataDictionary(),
+			 stringWriter
+		 );
 
-     // render the view to a HTML code
-     viewResult.View.Render(viewContext, stringWriter);
+		 // render the view to a HTML code
+		 viewResult.View.Render(viewContext, stringWriter);
  
-     // return the HTML code
-     return stringWriter.ToString();
- }
+		 // return the HTML code
+		 return stringWriter.ToString();
+	 }
 
- [HttpPost]
- public ActionResult ConvertHtmlPageToPdf()
- {
-     // get the HTML code of this view
-     string htmlToConvert = RenderViewAsString("Index", null);
+	 [HttpPost]
+	 public ActionResult ConvertHtmlPageToPdf()
+	 {
+		 // get the HTML code of this view
+		 string htmlToConvert = RenderViewAsString("Index", null);
 
-     // the base URL to resolve relative images and css
-     String thisPageUrl = this.ControllerContext.HttpContext.Request.Url.AbsoluteUri;
-     String baseUrl = thisPageUrl.Substring(0, thisPageUrl.Length - 
-         "Home/ConvertThisPageToPdf".Length);
+		 // the base URL to resolve relative images and css
+		 String thisPageUrl = this.ControllerContext.HttpContext.Request.Url.AbsoluteUri;
+		 String baseUrl = thisPageUrl.Substring(0, thisPageUrl.Length - 
+			 "Home/ConvertThisPageToPdf".Length);
 
-     // instantiate the HiQPdf HTML to PDF converter
-     HtmlToPdf htmlToPdfConverter = new HtmlToPdf();
+		 // instantiate the HiQPdf HTML to PDF converter
+		 HtmlToPdf htmlToPdfConverter = new HtmlToPdf();
 
-     // hide the button in the created PDF
-     htmlToPdfConverter.HiddenHtmlElements = new string[] 
-                { "#convertThisPageButtonDiv" };
+		 // hide the button in the created PDF
+		 htmlToPdfConverter.HiddenHtmlElements = new string[] 
+					{ "#convertThisPageButtonDiv" };
 
-     // render the HTML code as PDF in memory
-     byte[] pdfBuffer = htmlToPdfConverter.ConvertHtmlToMemory(htmlToConvert, baseUrl);
+		 // render the HTML code as PDF in memory
+		 byte[] pdfBuffer = htmlToPdfConverter.ConvertHtmlToMemory(htmlToConvert, baseUrl);
 
-     // send the PDF file to browser
-     FileResult fileResult = new FileContentResult(pdfBuffer, "application/pdf");
-     fileResult.FileDownloadName = "ThisMvcViewToPdf.pdf";
+		 // send the PDF file to browser
+		 FileResult fileResult = new FileContentResult(pdfBuffer, "application/pdf");
+		 fileResult.FileDownloadName = "ThisMvcViewToPdf.pdf";
 
-     return fileResult;
- } 
-}
-Free HTML to PDF Converter for .NET Features
+		 return fileResult;
+	 } 
+	}
+
+
+## Free HTML to PDF Converter for .NET Features
 
 Convert HTML and HTML5 Documents and Web Pages to PDF
 Convert URLs and HTML Strings to PDF Files or Memory Buffers
