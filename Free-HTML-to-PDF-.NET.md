@@ -2,7 +2,7 @@
 
 These ASP.NET and MVC C# sample projects uses Free HiQPdf HTML to PDF Converter Library for .NET to convert HTML pages and HTML code to PDF in your .NET applications. The HiQPdf HTML to PDF Converter for .NET is a fast method to easily create richly-formatted PDF documents in your .NET applications from HTML documents and web pages.
 
-[Download Free HTML to PDF Converter for .NET Zip](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?cpdownload=true) 
+[Download Free HTML to PDF Converter for .NET Zip](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?ghdownload=true) 
 
 Most of the web applications are already able to produce HTML reports or to display the results in HTML pages. The HTML content is simple to generate, edit and display but it is not suitable for printing or for transmission by email. The HTML to PDF Converter for .NET can accurately convert HTML pages to PDF documents in your ASP.NET websites and .NET desktop applications in just a few lines of C# or VB.NET code.
 
