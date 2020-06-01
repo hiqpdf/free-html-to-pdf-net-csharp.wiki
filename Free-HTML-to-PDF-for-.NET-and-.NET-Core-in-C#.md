@@ -2,7 +2,7 @@
 
 These ASP.NET and ASP.NET Core C# sample projects uses Free HiQPdf HTML to PDF Converter Library for .NET and .NET Core to convert HTML pages and HTML code to PDF in your .NET and .NET Core applications. The HiQPdf HTML to PDF Converter for .NET and .NET Core is a fast method to easily create richly-formatted PDF documents in your .NET and .NET Core applications from HTML documents and web pages.
 
-[Download Free HTML to PDF Converter for .NET Zip](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?ghdownload=true) 
+[Download Free HTML to PDF Converter for .NET and .NET Core Zip](http://www.hiqpdf.com/free-html-to-pdf-converter.aspx?ghdownload=true) 
 
 Most of the web applications are already able to produce HTML reports or to display the results in HTML pages. The HTML content is simple to generate, edit and display but it is not suitable for printing or for transmission by email. The HTML to PDF Converter for .NET can accurately convert HTML pages to PDF documents in your ASP.NET websites and .NET desktop applications in just a few lines of C# or VB.NET code.
 
@@ -147,7 +147,7 @@ The sample code below demonstrates this solution. When the 'Convert This Page to
 	}
 
 
-## Free HTML to PDF Converter for .NET Features
+## Free HTML to PDF Converter for .NET and .NET Core Features
 
 * Convert HTML and HTML5 Documents and Web Pages to PDF
 * Convert URLs and HTML Strings to PDF Files or Memory Buffers
@@ -172,9 +172,9 @@ The integration of the Free HTML to PDF Converter for .NET Library in your own A
 
 ## More Information
 
-The  Free HTML to PDF Converter Library for .NET which is the limited free version of the full [HiQPdf HTML to PDF Library for .NET](http://www.hiqpdf.com/). With this free version you can create maximum 3 PDF pages of high quality content. There are also some advanced features like live URLs, internal links, outlines, PDF forms, table of contents, edit, merge and split PDF documents, extract text and images from PDF or PDF pages rasterization which are available only in the full version of the software.
+The  Free HTML to PDF Converter Library for .NET and .NET Core which is the limited free version of the full [HiQPdf HTML to PDF Library for .NET and .NET Core](http://www.hiqpdf.com/). With this free version you can create maximum 3 PDF pages of high quality content. There are also some advanced features like live URLs, internal links, outlines, PDF forms, table of contents, edit, merge and split PDF documents, extract text and images from PDF or PDF pages rasterization which are available only in the full version of the software.
  
-You can read more about the software on [ HiQPdf HTML to PDF for .NET Blog](https://hiqpdf-html-to-pdf.com/) page.
+You can read more about the software on [ HiQPdf HTML to PDF for .NET and .NET Core Blog](https://hiqpdf-html-to-pdf.com/) page.
 
  
 
